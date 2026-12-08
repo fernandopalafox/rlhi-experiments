@@ -1,0 +1,41 @@
+max_steps = 26
+seq_len = 1024
+
+[model]
+name = "Qwen/Qwen3.5-4B"
+
+[trainer.optim]
+lr = 1e-6
+
+[ckpt]
+interval = 5
+keep_last = 2
+
+[orchestrator]
+batch_size = 64
+group_size = 64
+
+[orchestrator.concurrency]
+min_inflight = 64
+max_inflight = 64
+initial_inflight = 64
+
+[orchestrator.train.sampling]
+max_completion_tokens = 64
+temperature = 1.0
+
+[[orchestrator.train.source]]
+name = "numbers"
+env.taskset.id = "rlhi-steering"
+env.taskset.tasks = 1
+env.target = 7
+env.student_samples = 4
+env.max_concurrent_agents = 64
+env.timeout.episode = 180
+env.teacher.runtime.type = "subprocess"
+env.teacher.sampling.chat_template_kwargs.enable_thinking = false
+env.student.runtime.type = "subprocess"
+env.student.client.type = "eval"
+env.student.timeout.rollout = 120
+
+[inference]

@@ -1,0 +1,14 @@
+model = "Qwen/Qwen3.5-4B"
+num_rollouts = 1
+
+[env]
+taskset.id = "rlhi-discovery"
+taskset.ids = "archaeology-33-0"
+agent.runtime.type = "subprocess"
+agent.sampling.chat_template_kwargs.enable_thinking = false
+user.runtime.type = "subprocess"
+user.timeout.rollout = 120
+grader.runtime.type = "subprocess"
+grader.timeout.rollout = 120
+checker.runtime.type = "subprocess"
+checker.timeout.rollout = 120

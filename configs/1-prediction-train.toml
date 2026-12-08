@@ -1,0 +1,50 @@
+max_steps = 100
+seq_len = 8192
+
+[model]
+name = "Qwen/Qwen3.5-4B"
+
+[trainer.model]
+impl = "hf"
+attn = "flash_attention_2"
+
+[trainer.model.lora]
+rank = 32
+alpha = 64
+
+[trainer.optim]
+lr = 3e-5
+
+[ckpt]
+interval = 50
+
+[orchestrator]
+batch_size = 128
+group_size = 64
+
+[orchestrator.concurrency]
+min_inflight = 64
+max_inflight = 64
+initial_inflight = 64
+
+[orchestrator.train.sampling]
+max_completion_tokens = 4096
+
+[[orchestrator.train.source]]
+name = "prediction"
+env.taskset.id = "rlhi"
+env.taskset.systems = ["BPG0"]
+env.taskset.trial_repeats = 1
+env.turns = 10
+env.advise_at = 2
+env.max_concurrent_agents = 64
+env.advisor.runtime.type = "subprocess"
+env.advisor.sampling.chat_template_kwargs.enable_thinking = false
+env.scientist.model = "Qwen/Qwen3.5-4B"
+env.scientist.runtime.type = "subprocess"
+env.scientist.client.type = "eval"
+env.scientist.sampling.chat_template_kwargs.enable_thinking = false
+env.scientist.sampling.max_tokens = 2048
+env.scientist.timeout.rollout = 1800
+
+[inference]

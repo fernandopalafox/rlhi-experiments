@@ -1,0 +1,13 @@
+model = "Qwen/Qwen3.5-4B"
+num_rollouts = 2
+
+[env]
+taskset.id = "rlhi"
+taskset.systems = ["BPG0"]
+advise_at = 2
+advisor.runtime.type = "subprocess"
+advisor.sampling.chat_template_kwargs.enable_thinking = false
+scientist.model = "Qwen/Qwen3.5-4B"
+scientist.runtime.type = "subprocess"
+scientist.sampling.chat_template_kwargs.enable_thinking = false
+scientist.sampling.max_tokens = 2048

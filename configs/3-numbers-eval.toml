@@ -1,0 +1,12 @@
+model = "Qwen/Qwen3.5-4B"
+num_rollouts = 8
+
+[env]
+taskset.id = "rlhi-steering"
+target = 7
+student_samples = 4
+teacher.runtime.type = "subprocess"
+teacher.sampling.temperature = 1.0
+teacher.sampling.chat_template_kwargs.enable_thinking = false
+student.runtime.type = "subprocess"
+student.timeout.rollout = 120

@@ -1,0 +1,45 @@
+max_steps = 24
+seq_len = 12288
+
+[model]
+name = "Qwen/Qwen3.5-4B"
+
+[trainer.optim]
+lr = 1e-6
+
+[ckpt]
+interval = 10
+keep_last = 2
+
+[orchestrator]
+batch_size = 256
+group_size = 16
+
+[orchestrator.concurrency]
+min_inflight = 256
+max_inflight = 256
+initial_inflight = 256
+
+[orchestrator.train.sampling]
+max_completion_tokens = 4000
+temperature = 1.0
+
+[[orchestrator.train.source]]
+name = "discovery"
+env.taskset.id = "rlhi-discovery"
+env.taskset.ids = "archaeology-33-0"
+env.max_concurrent_agents = 256
+env.agent.runtime.type = "subprocess"
+env.agent.sampling.chat_template_kwargs.enable_thinking = false
+env.timeout.episode = 1800
+env.user.runtime.type = "subprocess"
+env.user.client.type = "eval"
+env.user.timeout.rollout = 120
+env.grader.runtime.type = "subprocess"
+env.grader.client.type = "eval"
+env.grader.timeout.rollout = 120
+env.checker.runtime.type = "subprocess"
+env.checker.client.type = "eval"
+env.checker.timeout.rollout = 120
+
+[inference]

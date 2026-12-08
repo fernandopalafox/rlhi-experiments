@@ -1,0 +1,29 @@
+[project]
+name = "rlhi-experiments"
+version = "0.1.0"
+description = "Three experiments from Reinforcement Learning for Human Insight"
+requires-python = ">=3.11"
+dependencies = [
+    "verifiers @ git+https://github.com/PrimeIntellect-ai/verifiers.git@e5a9e17a8cb81b111900ca87ea47fb73f8b7788e",
+    "pydantic>=2",
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "statsmodels",
+    "matplotlib",
+    "seaborn",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["rlhi", "rlhi_discovery", "rlhi_steering"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
